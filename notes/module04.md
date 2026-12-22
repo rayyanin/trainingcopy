@@ -833,6 +833,16 @@ jobs:
 **Hints**
 
 - A matrix value in quotes is text. `'8.0.x'` is correct. Without quotes, YAML may read `8.0` as a number.
+- Hosted runners can have newer SDKs preinstalled. Installing an SDK does not guarantee `dotnet` selects it. Give the setup step `id: setup-dotnet`, then create a job-local `global.json` before building:
+
+  ```yaml
+  - name: Select the matrix SDK
+    env:
+      SDK_VERSION: ${{ steps.setup-dotnet.outputs.dotnet-version }}
+    run: dotnet new globaljson --sdk-version "$SDK_VERSION" --roll-forward disable
+  ```
+
+  Confirm `dotnet --version` matches the setup step's `dotnet-version` output in each job.
 - If the build fails on one SDK only, that is a real compatibility finding, which is the point of a matrix.
 - `if` conditions do not need `${{ }}`.
 
