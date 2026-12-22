@@ -1,0 +1,21 @@
+name: Repository details
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  show-details:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print repository details
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "Repository : ${{ github.repository }}"
+          echo "Branch     : $BRANCH"
+          echo "Commit     : ${{ github.sha }}"
+          echo "Pushed by  : ${{ github.actor }}"
+          echo "Event      : ${{ github.event_name }}"
+          echo "Runner OS  : ${{ runner.os }}"
