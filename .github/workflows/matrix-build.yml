@@ -1,0 +1,37 @@
+name: Matrix build
+
+on:
+  push:
+    branches: [ main, lab-matrix-build ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build with .NET ${{ matrix.dotnet-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        dotnet-version: [ '8.0.x', '9.0.x' ]
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ matrix.dotnet-version }}
+
+      - name: Show the SDK version
+        run: dotnet --version
+
+      - name: Build
+        run: dotnet build Demoappaz204.sln --configuration Release
+
+      - name: Only for SDK 9
+        if: matrix.dotnet-version == '9.0.x'
+        run: echo "This step runs only in the .NET 9 job"
