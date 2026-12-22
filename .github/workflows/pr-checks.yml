@@ -1,0 +1,32 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'Demoappaz204/**'
+      - '.github/workflows/pr-checks.yml'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why are you running this manually?
+        type: string
+        default: manual test
+
+permissions:
+  contents: read
+
+jobs:
+  show-trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show what started this run
+        env:
+          REASON: ${{ inputs.reason }}
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo "Event      : ${{ github.event_name }}"
+          echo "Head branch: $HEAD_REF"
+          echo "Base branch: $BASE_REF"
+          echo "Reason     : $REASON"
